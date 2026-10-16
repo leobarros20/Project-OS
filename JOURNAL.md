@@ -1,5 +1,7 @@
 # Journal — Project-OS
 
+**Lo que solo Leo puede decidir o hacer vive en [`notes/pendientes-leo.md`](notes/pendientes-leo.md)** (Playbook R25, el mod `pendientes` lo muestra). Las secciones «Decisiones pendientes de Leo» de las entradas anteriores quedan como historia; la lista viva es el archivo.
+
 ## 2026-10-08 · Project OS Team lead (Claude)
 
 ### Done
