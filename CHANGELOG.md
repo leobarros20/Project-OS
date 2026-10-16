@@ -1,7 +1,7 @@
 # Project-OS — Changelog & migration guide
 
 **Canonical repo:** https://github.com/leobarros20/Project-OS
-**Current version:** 0.7.11
+**Current version:** 0.7.12
 
 This file does two jobs:
 
@@ -21,6 +21,29 @@ This file does two jobs:
 **Dry run first:** before applying, list what each step *would* create or change and show the user. Apply only what's missing.
 
 ---
+
+## 0.7.12 — 2026-10-16
+
+### What changed
+
+**The ledger row that lands on `main` is the merger's.** The seven-day rule ("commits landed more than 7 days after the last ledger row") assumed that every push's row travels with its branch into `main`. At team tier with a hosted web merge it does not: the web merge honours no merge attribute, so teams rightly keep the ledger out of their PRs, and a ledger that only workers write freezes while merges keep landing. After a week of green pushes the rule read the frozen ledger as a dead watchdog and blocked the lead. Reported from an adopter, who unblocked it the right way: committing the rows from the lead.
+
+- **`PROJECT_OS_BEHAVIOR.md` 7.2 item 7:** the merger runs `node .project-os/watchdog.mjs --source merge --commit` after merging; that row is the record that `main` was verified. A worker's row is the worker's own record, on the worker's branch. The scheduled run writes one weekly regardless.
+- **The `/handoffs` skill** writes that row once per drained queue, between the merge and the session close.
+- **The seven-day red, in the watchdog and the doctor, now says who writes the row that counts and how**, instead of "the watchdog itself was not running" — which was false on a machine where it had run green every day. Tested: the red names the merger's command.
+- `--source merge` is documented; `--commit` already commits for any source but `pre-push`.
+
+**Not taken:** reading local heartbeats to soften the ledger rule. The ledger is the only cross-machine signal; letting a healthy local trail mask a frozen ledger would hide exactly the failure the rule exists for.
+
+### Migration (agent instructions — idempotent)
+
+1. Overwrite the three spec files with the 0.7.12 versions.
+2. Re-vendor with `project-os init` (watchdog and doctor messages).
+3. At team tier: the lead runs `node .project-os/watchdog.mjs --source merge --commit` after each drained queue from now on; if the ledger is red today for this reason, that one command clears it.
+4. `JOURNAL.md` entry for the upgrade.
+
+---
+
 
 ## 0.7.11 — 2026-10-08
 

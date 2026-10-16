@@ -20,7 +20,7 @@ Prioridad P0 a P3 en tags. El lead borra el ítem o lo marca `- hecho: <fecha>` 
 - qué: Decidir si el repo del spec se adopta a sí mismo (hook registrado + watchdog programado + los artefactos de día uno) o se declara exento con una fila explícita en el manifiesto. `self-host-1` venció ayer; `self-host-2` y `-3` vencen el 2026-11-15.
 - dónde: `project-os-manifest.json` (filas DEBT self-host-1/2/3) y `docs/project-os-status.md`.
 - por qué: Una deuda vencida pone el freshness en rojo, y el protocolo prohíbe extender un vencimiento para ponerse en verde. Desde 0.6 la pregunta "¿un repo de spec es un proyecto bajo su propio OS?" está abierta.
-- recomiendo: Exención explícita (el Orchestrator la recomendó en septiembre; coincido): nadie trabaja acá por hook, la activación se envía a los adoptantes. Una fila `exempt` con el motivo y listo.
+- recomiendo: Exención explícita (el Orchestrator la recomendó en septiembre; coincido): nadie trabaja acá por hook, la activación se envía a los adoptantes. Una fila `exempt` con el motivo y listo. Mientras no se decida, los gates de release de este repo no pueden dar verde (la suite, el doctor y el sabotaje caen en cascada por este rojo), así que bloquea también la publicación de 0.7.11 y 0.7.12.
 - equipo: project-os
 
 ## Hook de activación en el `.claude/settings.json` del propio spec
@@ -31,12 +31,12 @@ Prioridad P0 a P3 en tags. El lead borra el ítem o lo marca `- hecho: <fecha>` 
 - recomiendo: Si se declara la exención del ítem anterior, cerrar este también como "no": una línea en el journal.
 - equipo: project-os
 
-## Publicar o descartar 0.7.11 (worktrees con hogar declarado)
+## Publicar o descartar 0.7.11 y 0.7.12 (commiteadas en local, sin tag ni push)
 - tags: a mano, P1
-- qué: 0.7.11 está completo en local, sin commitear, con todos los gates verdes (39/39, doctor, sabotaje 12/12 con control). `worktreesPath` en config, el doctor falla ante un worktree fuera de él, BEHAVIOR 7.2 y el bloque lo nombran. Lo frenaste el 2026-10-08 a mitad de la publicación y no dijiste cómo seguir.
-- dónde: árbol de trabajo de project-OS (19 archivos modificados); `CHANGELOG.md` sección 0.7.11.
-- por qué: Lo publicado sigue en v0.7.10. Mientras esté sin decidir, cada candidato nuevo se apila encima.
-- recomiendo: "publicá" o "descartá", una palabra alcanza.
+- qué: Dos releases listas y commiteadas en local, sin tag ni push, reversibles con un reset. 0.7.11 (`worktreesPath`: el doctor falla ante un worktree fuera de él; gates verdes) y 0.7.12 (la fila del ledger que llega a main es la del merger; corrige un falso rojo de 7 días reportado por el Clipper lead). Lo frenaste el 2026-10-08 a mitad de la publicación y no dijiste cómo seguir.
+- dónde: commits locales por encima de origin/main en project-OS; `CHANGELOG.md` secciones 0.7.11 y 0.7.12.
+- por qué: Lo publicado sigue en v0.7.10. Un adoptante ya aplica a mano la regla de 0.7.12; los demás la reciben solo con la release.
+- recomiendo: "publicá" (tag v0.7.11 y v0.7.12 sobre los commits que ya existen, y push) o "descartá". Una palabra alcanza.
 - equipo: project-os
 
 ## Candidatos relayados que esperan tu confirmación directa: 0.7.12 y 0.7.13

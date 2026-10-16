@@ -637,6 +637,21 @@ t('the watchdog takes the NEWEST ledger row by timestamp, not the last line', ()
   } finally { rmSync(d, { recursive: true, force: true }); }
 });
 
+// 0.7.12: the seven-day rule assumed worker rows reach main in every PR. With a
+// hosted web merge they do not, so a ledger only workers write freezes while
+// merges land, and the rule reads that as a dead watchdog. The red must say who
+// writes the row that counts, and how.
+t('the seven-day ledger red names the merger\'s command, not just "the watchdog was not running"', () => {
+  const d = clone();
+  try {
+    shim(d, 'claude'); shim(d, 'claude');
+    writeFileSync(join(d, '.project-os/activation-ledger.md'), '# Activation ledger\n\n| When (UTC) | Source | HEAD | State | Detail |\n|---|---|---|---|---|\n| 2020-01-01T00:00:00.000Z | pre-push | 0000000 | GREEN | ok |\n');
+    const w = spawnSync(process.execPath, [join(d, 'activation/watchdog.mjs'), '--source', 'test'], { cwd: d, encoding: 'utf8', input: '' });
+    if (w.status !== 1 || !/days after the last ledger row/.test(w.stdout)) return `expected the seven-day red, got exit ${w.status}: ${w.stdout.trim().slice(0, 160)}`;
+    return /--source merge --commit/.test(w.stdout) || `red without the merger's command: ${w.stdout.trim().slice(0, 240)}`;
+  } finally { rmSync(d, { recursive: true, force: true }); }
+});
+
 // 7. Red freshness
 // 7. Red freshness
 // 7. Red freshness -> DOCS_STALE, and the owed list is in the payload.

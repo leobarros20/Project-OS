@@ -16,7 +16,7 @@
 //   2. freshness        — the project's verify command
 //   3. activation trail — commits newer than the last heartbeat / ledger row
 //
-// Usage: node watchdog.mjs --source pre-push|scheduled|manual [--commit]
+// Usage: node watchdog.mjs --source pre-push|scheduled|manual|merge [--commit]
 // Exit:  0 green · 1 red (blocks a push when run as pre-push) · always writes
 //        the ledger row first, so a red is recorded even when it blocks.
 
@@ -82,7 +82,7 @@ if (existsSync(ledgerPath)) {
   // Newest by timestamp, never the last line: the ledger is merge=union, and a
   // union merge leaves rows in arbitrary order.
   const lastAt = rows.reduce((m, l) => Math.max(m, Date.parse(l.split('|')[1].trim()) || 0), 0);
-  if (lastAt && headTime > lastAt + GRACE_DAYS * 86400e3) red.push(`trail: commits landed more than ${GRACE_DAYS} days after the last ledger row (${new Date(lastAt).toISOString().slice(0, 10)}) — the watchdog itself was not running`);
+  if (lastAt && headTime > lastAt + GRACE_DAYS * 86400e3) red.push(`trail: commits landed more than ${GRACE_DAYS} days after the last ledger row (${new Date(lastAt).toISOString().slice(0, 10)}) — no row was written on this clone or merged into this branch in that time; the merger writes the row that lands on main: node .project-os/watchdog.mjs --source merge --commit after merging (the /handoffs skill does it); solo, run the watchdog once and commit its row; the scheduled run (activation/templates/schedule.md) writes one weekly`);
 }
 
 // the row, written BEFORE any exit so a red is on record even when it blocks

@@ -2,6 +2,22 @@
 
 **Lo que solo Leo puede decidir o hacer vive en [`notes/pendientes-leo.md`](notes/pendientes-leo.md)** (Playbook R25, el mod `pendientes` lo muestra). Las secciones «Decisiones pendientes de Leo» de las entradas anteriores quedan como historia; la lista viva es el archivo.
 
+## 2026-10-16 · Project OS Team lead (Claude)
+
+### State of the hold
+- Leo stopped the 0.7.11 publication on 2026-10-08 and has not said how to proceed. Since then: two orders relayed by the orchestrator (not taken as his word), one process finding and one bug report from an adopter lead. **0.7.11 and 0.7.12 are committed locally, untagged and unpushed**, so the work is not invisible and nothing is published. What only Leo can decide is in `notes/pendientes-leo.md`.
+- The `self-host-1` debt expired on 2026-10-15. Freshness is red against today's HEAD and the expiry was not extended. Found because the first commit in eight days moved the reference point: a dormant repo hides an expired debt until somebody commits. That is the rule working, not a bug in it.
+
+### Done
+- **0.7.12: the ledger row that lands on `main` is the merger's.** The adopter lead's finding: the seven-day rule assumed worker rows travel in PRs; with a hosted web merge they do not, the ledger freezes, and a week of green pushes reads as a dead watchdog. Their unblock (committing the rows from the lead) was exactly the rule that was missing. Now 7.2 item 7 says it, `/handoffs` does it, and the seven-day red names the command instead of blaming a watchdog that had run every day.
+- Not taken: softening the ledger rule with local heartbeats. The ledger is the one cross-machine signal; local evidence would mask the failure it exists for.
+
+### Gates for 0.7.12, said plainly
+- The one case that proves 0.7.12 passes, and fails on 0.7.11. The full suite (11 of 40), the doctor (4 checks) and the sabotage control are red, every one of them through the same cause: the expired `self-host-1` debt makes freshness red in every scratch clone, so activation reports DOCS_STALE and the watchdog reports a red verify. Not a 0.7.12 failure, not worked around, not green either. The spec repo cannot pass its own release gates while its own debt is expired, which is the rule doing its job on the repo that wrote it. The watchdog row written today says RED for that reason, on purpose.
+
+### Decisiones pendientes de Leo
+- En `notes/pendientes-leo.md`.
+
 ## 2026-10-08 (later) · Project OS Team lead (Claude)
 
 ### Decision: worktrees get a declared home (0.7.11)

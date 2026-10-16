@@ -210,7 +210,7 @@ check('watchdog', 'Is the out-of-band watchdog alive?', () => {
   const last = parsed.reduce((m, r) => ((Date.parse(r[1]) || 0) > (Date.parse(m[1]) || 0) ? r : m), parsed[0]);
   const lastAt = Date.parse(last[1]);
   const headTime = Date.parse(quiet('git log -1 --format=%cI HEAD').out || 0);
-  if (headTime > lastAt + 7 * 86400e3) return { state: 'FAIL', detail: `commits landed more than 7 days after the last ledger row (${last[1].slice(0, 10)}, ${last[2]}) — the watchdog was not running; the dead-man's switch is dead` };
+  if (headTime > lastAt + 7 * 86400e3) return { state: 'FAIL', detail: `commits landed more than 7 days after the last ledger row (${last[1].slice(0, 10)}, ${last[2]}) — no row was written here or merged into this branch in that time; the merger writes the row that lands on main: node .project-os/watchdog.mjs --source merge --commit after merging (the /handoffs skill does it); solo, run the watchdog once and commit its row; the scheduled run (activation/templates/schedule.md) writes one weekly` };
   if (last[4] === 'RED') return { state: 'FAIL', detail: `last watchdog run (${last[2]}, ${last[1].slice(0, 10)}) was RED: ${last[5]}` };
   return { state: 'PASS', detail: `last run ${last[1].slice(0, 16)} via ${last[2]} at ${last[3]}: ${last[4]}; ${rows.length} row(s) in the ledger` };
 });

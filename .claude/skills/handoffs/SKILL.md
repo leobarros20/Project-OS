@@ -46,7 +46,16 @@ handed off — in-flight work and a handoff look identical from outside.
 ## 3. Merge, then close the loop
 
 Merge with the owner token injected inline (never exported); `commitStyle`
-applies to the merge commit. Then run the session close phase (`/project-os`)
+applies to the merge commit. **Then write the merger's ledger row**, once per
+drained queue:
+
+```
+node .project-os/watchdog.mjs --source merge --commit
+```
+
+With a hosted web merge no worker row reaches `main`, and a ledger nobody
+writes turns the seven-day rule into a false red after a week of green pushes
+(BEHAVIOR 7.2 item 7). Then run the session close phase (`/project-os`)
 so the journal entry and the freshness gates cover what just landed on `main`.
 
 **Conflicts between PRs are yours.** Resolve them in the PR, once, and leave
