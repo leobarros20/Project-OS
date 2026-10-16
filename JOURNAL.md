@@ -2,6 +2,21 @@
 
 **Lo que solo Leo puede decidir o hacer vive en [`notes/pendientes-leo.md`](notes/pendientes-leo.md)** (Playbook R25, el mod `pendientes` lo muestra). Las secciones «Decisiones pendientes de Leo» de las entradas anteriores quedan como historia; la lista viva es el archivo.
 
+## 2026-10-08 (later) · Project OS Team lead (Claude)
+
+### Decision: worktrees get a declared home (0.7.11)
+- Routed from the adopter's playbook (nothing at the root of a disk; worktrees under one directory per repo). Two candidates were offered: `init` warns on a repo or worktree at a drive root, and the block names a `worktreesPath` convention.
+- **Taken, generalized:** `worktreesPath` in config, with `{repo}` and `~`; BEHAVIOR 7.2 and the static block name it; the doctor's config check reads `git worktree list` on every run and FAILS on a worktree outside the declared home. With no convention declared, a worktree directly at a filesystem root is a WARN that asks for one.
+- **Moved, not taken as written:** the check lives in the doctor, not `init`. `init` runs once per install and worktrees are created all week; an install-time warning would have missed nearly every stray.
+- **Not taken:** a drive-root rule in the spec. Where a project keeps its worktrees is its own decision; the adopter's rule becomes one config line.
+- Proof: sabotage case 13 (a worktree outside `worktreesPath` must turn the config check red); the 0.7.10 doctor, put in the same scratch clone, passes it.
+
+### Not verified, on purpose
+- The WARN for a worktree at a filesystem root with no convention declared was not exercised against a real drive root, because the only way to do that here is to write at the root of `C:`, which is precisely the thing the routed rule forbids. The logic is two lines; it stays unverified and is said so.
+
+### Decisiones pendientes de Leo
+- Sin cambios.
+
 ## 2026-10-08 · Project OS Team lead (Claude)
 
 ### Done

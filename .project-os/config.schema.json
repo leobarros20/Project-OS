@@ -70,6 +70,10 @@
       },
       "additionalProperties": false
     },
+    "worktreesPath": {
+      "type": "string",
+      "description": "Where this project's git worktrees live (BEHAVIOR 7.2). '{repo}' is replaced by the main checkout's folder name, '~' by the home directory; a relative path resolves against the main checkout. Unset = no convention declared. When set, the doctor's config check FAILS for any worktree outside it; when unset, it WARNS for a worktree sitting directly at a filesystem root."
+    },
     "autoInject": {
       "type": "boolean",
       "description": "Whether the SessionStart injector is active. True asserts it is registered AND an injection has been observed — presence is not registration."

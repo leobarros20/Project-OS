@@ -1,7 +1,7 @@
 # Project-OS — Changelog & migration guide
 
 **Canonical repo:** https://github.com/leobarros20/Project-OS
-**Current version:** 0.7.10
+**Current version:** 0.7.11
 
 This file does two jobs:
 
@@ -21,6 +21,29 @@ This file does two jobs:
 **Dry run first:** before applying, list what each step *would* create or change and show the user. Apply only what's missing.
 
 ---
+
+## 0.7.11 — 2026-10-08
+
+### What changed
+
+**Worktrees have a declared home, and a stray is visible.** Worktrees are the branch-per-worker model of `PROJECT_OS_BEHAVIOR.md` 7.2, so agents create them constantly, and where they land is whatever the command defaulted to: a sibling of the repo, which for a repo near the top of a disk is the disk's root. Routed from an adopter's playbook, where the rule is "nothing at the root of a disk; worktrees live under one directory per repo".
+
+- **`worktreesPath`** in `.project-os/config.json` (schema documented): where this project's worktrees live. `{repo}` expands to the main checkout's folder name, `~` to the home directory, and a relative path resolves against the main checkout. Unset means no convention is declared.
+- **The doctor's config check reads `git worktree list` every time it runs.** A worktree outside a declared `worktreesPath` is a FAIL, named by path. With no `worktreesPath`, a worktree sitting directly at a filesystem root is a WARN that asks for one. Every time the doctor runs, not at install: worktrees are created long after `init`, so a one-shot install check would miss nearly all of them, which is why this is not in `init` as the routing suggested.
+- **BEHAVIOR 7.2** item 2 and the **static block**'s team paragraph name the convention: your worktree goes under `worktreesPath`, and nowhere else.
+- **Sabotage case 13:** a worktree created outside `worktreesPath` must turn the doctor's config check red. Shown to be missed by the 0.7.10 doctor in the same clone.
+
+**Not taken:** a drive-root rule in the spec itself. Where a project keeps its worktrees is that project's decision; the spec's job is to let it declare one and to show when reality leaves it. The adopter's rule is expressed by setting `worktreesPath` to its directory.
+
+### Migration (agent instructions — idempotent)
+
+1. Overwrite the three spec files with the 0.7.11 versions.
+2. Re-vendor with `project-os init` (the static block's team paragraph changed).
+3. If the project has a worktree convention, declare it: `"worktreesPath": "<dir>/{repo}"` in `.project-os/config.json`. Then run the doctor; any worktree it names as outside the convention is moved with `git worktree move <path> <new-path>`.
+4. `JOURNAL.md` entry for the upgrade.
+
+---
+
 
 ## 0.7.10 — 2026-10-08
 

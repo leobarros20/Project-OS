@@ -17,8 +17,8 @@
 
 import { execSync } from 'node:child_process';
 import { readFileSync, existsSync, writeFileSync, mkdtempSync, cpSync, rmSync } from 'node:fs';
-import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { tmpdir, homedir } from 'node:os';
+import { join, resolve, dirname, parse, basename } from 'node:path';
 import { heartbeatState, clearHint } from '../activation/heartbeat.mjs';
 
 const JSON_OUT = process.argv.includes('--json');
@@ -150,9 +150,30 @@ check('config', 'Does the config match reality?', () => {
   if (cfg.tier === 'solo' && existsSync(join(ROOT, cfg.docsPath || 'docs/', 'ORCHESTRATOR.md'))) {
     problems.push('tier is solo but a team board exists — one of the two is wrong');
   }
-  return problems.length
-    ? { state: 'FAIL', detail: problems.join(' · ') }
-    : { state: 'PASS', detail: `tier=${cfg.tier} · verify runs green · repo and tracker resolve` };
+  // Worktrees have a declared home, and a stray is visible. Worktrees are the
+  // branch-per-worker model of Part 7, so agents create them constantly, and
+  // where they land is whatever the command defaulted to — a sibling of the
+  // repo, which for a repo near the top of a disk is the disk's root. The
+  // convention is the project's (`worktreesPath`); the doctor only says when
+  // reality left it. Read every time the doctor runs, because worktrees are
+  // created long after install, which is why this is not an `init` check.
+  const norm = (p) => { const r = resolve(p).split('\\').join('/').replace(/\/+$/, ''); return process.platform === 'win32' ? r.toLowerCase() : r; };
+  const wts = (quiet('git worktree list --porcelain').out || '').split('\n').filter((l) => l.startsWith('worktree ')).map((l) => l.slice(9).trim());
+  const linked = wts.slice(1);
+  const warns = [];
+  if (cfg.worktreesPath) {
+    const main = wts[0] || ROOT;
+    const raw = String(cfg.worktreesPath).split('{repo}').join(basename(main)).replace(/^~(?=$|[\\/])/, homedir());
+    const home = norm(resolve(main, raw));
+    const stray = linked.filter((w) => norm(w) !== home && !norm(w).startsWith(home + '/'));
+    if (stray.length) problems.push(`worktreesPath is ${home} but ${stray.length} worktree(s) live elsewhere: ${stray.join(', ')}`);
+  } else {
+    const atRoot = linked.filter((w) => dirname(resolve(w)) === parse(resolve(w)).root);
+    if (atRoot.length) warns.push(`${atRoot.length} worktree(s) sit directly at a filesystem root (${atRoot.join(', ')}) and no worktreesPath is declared — declare where worktrees belong`);
+  }
+  if (problems.length) return { state: 'FAIL', detail: [...problems, ...warns].join(' · ') };
+  if (warns.length) return { state: 'WARN', detail: warns.join(' · ') };
+  return { state: 'PASS', detail: `tier=${cfg.tier} · verify runs green · repo and tracker resolve${linked.length ? ` · ${linked.length} worktree(s)${cfg.worktreesPath ? ', all under worktreesPath' : ''}` : ''}` };
 });
 
 // -------------------------------------------------------------- 6. umbrella

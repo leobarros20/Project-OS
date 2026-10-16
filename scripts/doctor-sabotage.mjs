@@ -134,6 +134,17 @@ const CASES = [
       c.tier = 'team'; c.lanes = []; writeJSON(p, c);
     },
   },
+  {
+    id: 'config',
+    what: 'a worktree lives outside the declared worktreesPath',
+    break: (d) => {
+      // both directories inside the scratch clone, so the clone's cleanup takes them
+      const p = join(d, '.project-os/config.json'); const c = readJSON(p);
+      c.worktreesPath = 'lanes/'; writeJSON(p, c);
+      run(`${GIT} add -A && ${GIT} commit -q -m worktrees-convention`, d);
+      run(`${GIT} worktree add -q stray -b sabotage-stray`, d);
+    },
+  },
 ];
 
 console.log('\nDoctor sabotage — can the doctor actually fail?\n');

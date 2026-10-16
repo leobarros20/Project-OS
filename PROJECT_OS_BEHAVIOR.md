@@ -1,6 +1,6 @@
 # PROJECT_OS_BEHAVIOR.md
 
-**Status:** Working draft · 0.7.10
+**Status:** Working draft · 0.7.11
 **Purpose:** How an AI agent should act on a project under this OS. Session protocol, intent capture, autonomous cadence, drift handling, bootstrapping, and team orchestration. This file is the runtime contract that complements the artifact contract in `PROJECT_OS.md` and the rendering spec in `PROJECT_OS_VIEWS.md`.
 
 **Audience:** AI coding agents (Claude Code, Cursor, Codex, etc.).
@@ -396,7 +396,7 @@ Active at the team and multi-team tiers (`PROJECT_OS.md` Part 7). A project unde
 Recommended from bootstrap, for every project with a remote that can hold pull requests. **Why this shape, and not just what:** each worker is a conversation **closed around one topic and rich in resolutions** — its scope, its decisions and its trade-offs live inside that one thread and that one branch, so nothing bleeds across areas and nothing is lost when the thread ends. The pull request is the durable record of *how each thing was resolved*, and one merger is the single point where the pieces are proven to fit.
 
 1. **The lead owns the default branch and is the only merger.** Nothing reaches `main` except through the lead's merge.
-2. **One worker per topic, on its own branch** (`team/<name>` or `claude/<topic>`). The worker commits and pushes to *that branch* freely — its own history is its own. It never touches `main`, never merges, never rebases anyone else's branch.
+2. **One worker per topic, on its own branch** (`team/<name>` or `claude/<topic>`). The worker commits and pushes to *that branch* freely — its own history is its own. It never touches `main`, never merges, never rebases anyone else's branch. **Where the worktree lives is the project's convention, not the command's default:** `worktreesPath` in `.project-os/config.json` (`{repo}` and `~` expand; relative paths resolve against the main checkout). A worktree created wherever `git worktree add ../x` happened to point is the stray this exists to prevent — next to the repo, or at the root of a disk when the repo sits near the top of one. The doctor fails on a worktree outside a declared `worktreesPath`, and warns on one directly at a filesystem root when none is declared.
 3. **Verify before handing off.** The project's verify command passes on the branch. Don't hand off broken.
 4. **Rebase on `main` before opening or updating the PR.** A PR that drifts dozens of commits behind is a zombie: it cannot be reviewed against reality and its conflicts compound (reference case: four stale PRs, 9 to 47 commits behind). Rebase is the worker's job, every time.
 5. **The handoff is the pull request**, with the standard body — **What changed** (files + symbols + why) · **Verification done** (exact commands + results) · **UI touched?** (what trail was left) · **QA ticket** (required for features) · **Needs lead action** (deploy / secret / console, or none). The PR *is* the queue entry; a tracker issue is optional cross-reference, not the mechanism.
