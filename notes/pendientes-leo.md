@@ -23,6 +23,14 @@ Prioridad P0 a P3 en tags. El lead borra el ítem o lo marca `- hecho: <fecha>` 
 - recomiendo: Exención explícita (el Orchestrator la recomendó en septiembre; coincido): nadie trabaja acá por hook, la activación se envía a los adoptantes. Una fila `exempt` con el motivo y listo. Mientras no se decida, los gates de release de este repo no pueden dar verde (la suite, el doctor y el sabotaje caen en cascada por este rojo), así que bloquea también la publicación de 0.7.11 y 0.7.12.
 - equipo: project-os
 
+## Crear los 13 issues `qa-icp` de la auditoría QA ICP (mi sesión no puede escribir en GitHub)
+- tags: a mano, P1
+- qué: Crear en `leobarros20/Project-OS` los 13 issues (2 P0, 11 P1) que la auditoría de hoy dejó redactados, o habilitar `gh issue create` para esta sesión y los creo yo. Las etiquetas `qa-icp`, `P0` y `P1` ya existen.
+- dónde: `notes/qa-icp-issues-draft.md` (título, etiquetas y cuerpo de cada uno, listos para pegar); reportes en `docs/qa/audits/`.
+- por qué: El brief de la ronda pide los P0/P1 como issues; el clasificador de permisos de mi sesión denegó la escritura externa (dos intentos, uno por uno).
+- recomiendo: Habilitar la regla de permiso para `gh issue create` en este repo; es la vía normal de ops (R11) y evita que vuelva a pasar en la próxima ronda.
+- equipo: project-os
+
 ## Hook de activación en el `.claude/settings.json` del propio spec
 - tags: a mano, P1
 - qué: Registrar (o no) el hook SessionStart en este repo. Hoy corro la activación a mano al cerrar cada sesión para mantener el doctor verde.

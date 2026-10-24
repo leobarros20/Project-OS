@@ -174,6 +174,21 @@
       "ticket": "self-host-3",
       "due": "2026-11-15",
       "why": "The spec puts the viewer at docs/viewer/; this repo ships the reference at viewer/ instead. Either vendor it into docs/viewer/ or record the spec-repo exemption."
+    },
+    {
+      "path": "docs/qa/icp.md",
+      "class": "DESCRIPTIVE",
+      "why": "The heavy-user persona and its jobs; changes when the audience or the product's promise does, not with time."
+    },
+    {
+      "path": "docs/qa/audits/2026-10-24-icp-real-use.md",
+      "class": "DESCRIPTIVE",
+      "why": "A dated audit: evidence of one real-use run at one version. A new round is a new file, this one never changes."
+    },
+    {
+      "path": "docs/qa/audits/2026-10-24-ux-uxpeak.md",
+      "class": "DESCRIPTIVE",
+      "why": "A dated audit: UX findings against one version, each tied to a cited source. A new round is a new file."
     }
   ],
   "exempt": [
