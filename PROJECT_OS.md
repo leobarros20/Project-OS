@@ -1,6 +1,6 @@
 # PROJECT_OS.md
 
-**Status:** Working draft · 0.7.13
+**Status:** Working draft · 0.7.14
 **Purpose:** A project operating system. A portable artifact contract for organizing any project — software, game, tool, web product, startup operation — so that humans and AI agents can build, understand, and maintain it together. Drop this file (and its two companion files) at the root of any project.
 
 **Audience:** AI coding agents (Claude Code, Cursor, Codex, etc.), human builders, designers, and product people.
@@ -1090,6 +1090,15 @@ edit it. To return finished work, use /handoff — not this file.
 
 ## Team charters (current)
 
+**Model table** (BEHAVIOR 7.7 — the spec names no model; this project does, here):
+
+| Layer | Model | Rule |
+|---|---|---|
+| lead | [model] | plans, decides, merges; breaks work into executable units |
+| workers / lanes | [model] | code that ships, QA with judgement, auth / data / money / AI calls |
+| workers / lanes, mechanical | [lighter model] | renames, formatting, running and reading tests, regenerated docs, searches |
+| subagents, routines | [lightest model] | one unit each; never the lead's model |
+
 ### [TEAM NAME]
 **Scope:** [what this team owns] · **Ground truth:** [the artifacts/files it reads first]
 **Now:** [current focus + issues] · **Next:** [queued] · **Boundary:** [what it must not touch]
@@ -1105,6 +1114,7 @@ edit it. To return finished work, use /handoff — not this file.
 - Only the lead writes to this file — broadcasts are appended at the top of the Broadcasts section; the directives and charters sections are edited in place. Past broadcasts are never edited.
 - **Two-tier durability.** The board carries *current* directives and announcements; the *permanent* contract lives in the docs. A lasting rule graduates into `docs/conventions.md` (or `BEHAVIOR.md` Part 7 upstream) in the same change that broadcasts it — the board and the commit log are not where rules live.
 - **Contested shared docs:** when two teams need the same file (e.g. `PROJECT_SUMMARY.md`), workers note the intended edit in their handoff instead of racing on the file; the lead serializes at commit time.
+- **The model table is the lead's.** Every spawn names a model from it (`BEHAVIOR.md` 7.7); a spawn without one is a defect; an exception above the table is a journal line with its reason.
 
 ---
 

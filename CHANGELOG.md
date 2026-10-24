@@ -1,7 +1,7 @@
 # Project-OS — Changelog & migration guide
 
 **Canonical repo:** https://github.com/leobarros20/Project-OS
-**Current version:** 0.7.13
+**Current version:** 0.7.14
 
 This file does two jobs:
 
@@ -19,6 +19,27 @@ This file does two jobs:
 5. Record the update in the project's `JOURNAL.md`.
 
 **Dry run first:** before applying, list what each step *would* create or change and show the user. Apply only what's missing.
+
+---
+
+## 0.7.14 — 2026-10-24
+
+### What changed
+
+**The model is an argument of every spawn.** One quota is shared by every session on a machine, and until now the protocol said nothing about which model a worker runs, so each spawn took the tool's default: the lead's model, for work that needed none of its judgement. Routed from an adopter's rule ("the lead thinks, the workers execute") and generalized: the spec fixes the mechanism and names no model.
+
+- **`PROJECT_OS_BEHAVIOR.md` 7.7:** the lead breaks every task down to its most basic executable unit; the model is chosen per layer and per task from the project's **model table**, never by habit; every spawn carries an explicit model argument and the work order names it; a spawn without one is a defect; an exception above the table is a journal line with its reason; a lead's model never runs below a lead.
+- **`PROJECT_OS.md` 3.19:** the board template carries the model table next to the team charters (layers: lead, workers, mechanical work, subagents and routines), and the board's rules say the table is the lead's.
+- **The `/team` skill** reads the table, picks the model per task, passes it explicitly to whatever launches the session, and writes it into the work order (a `**Model:**` line); no table yet means write one first.
+
+**Not taken:** naming models or vendors in the spec, and a doctor check. Which model is a project's choice, so it lives on the board. And no vendor exposes which model a running session is on, so the doctor cannot see it: a project that reports its own sessions daily is where a spawn outside the table shows, and that is the project's instrument, not the spec's.
+
+### Migration (agent instructions — idempotent)
+
+1. Overwrite the three spec files with the 0.7.14 versions.
+2. Team tier: if `docs/ORCHESTRATOR.md` has no **Model table**, add one under *Team charters* from the 3.19 template, with the project's models.
+3. From now on every spawn names a model from that table; if the project keeps its own copy of the work-order template, add the `**Model:**` line to it.
+4. `JOURNAL.md` entry for the upgrade.
 
 ---
 

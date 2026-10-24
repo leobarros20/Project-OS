@@ -10,12 +10,14 @@
 ### Done
 - **0.7.13: the owner's pending list.** The workbench gains one standing file, `pending.md` by default and `pendingPath` in config, where a session writes in the same turn what only the owner can do or decide; three kinds by tag (`owner`, `team`, `goal`), P0 to P3, the lead removes an item or marks it `done`. BEHAVIOR Part 1 says when to write it. `init` creates it from a template, names it in the index and never touches an existing one. Executed by a Sonnet worker from a brief carrying the exact text and code (R23, as practised here); the diff was reviewed line by line.
 - Not taken: a freshness rule for the list. Pressure to stay green would push items out instead of getting them done.
+- **0.7.14: the model is an argument of every spawn.** BEHAVIOR 7.7: the lead breaks work into executable units; the model is chosen per layer and per task from the project's model table, every spawn carries it explicitly, the work order names it, a spawn without one is a defect, an exception above the table is a journal line. The board template (3.19) carries the table next to the team charters; the `/team` skill reads it and writes a `**Model:**` line into the work order. The spec names no model or vendor. Second Sonnet worker, six text insertions from an exact brief, all six verified in the diff.
+- Not taken: models in the spec, and a doctor check. No vendor exposes which model a running session is on; a project that reports its own sessions is where a spawn outside the table shows.
 
-### Gates for 0.7.13
-- The new case fails with the 0.7.12 `init` in the same tree ("no pending list at the configured pendingPath") and passes with the 0.7.13 one; case 22 (workbench) still passes. Freshness is red for `self-host-1` only, as since 2026-10-15, so the full suite, the doctor and the sabotage control stay red through that one cause (see 2026-10-16). Local commit; untagged; unpushed.
+### Gates for 0.7.13 and 0.7.14
+- 0.7.13: the new case fails with the 0.7.12 `init` in the same tree ("no pending list at the configured pendingPath") and passes with the 0.7.13 one; case 22 (workbench) still passes. 0.7.14 is spec and skill text; nothing a script can observe, by design (see Not taken). Freshness is red for `self-host-1` only, as since 2026-10-15, so the full suite, the doctor and the sabotage control stay red through that one cause (see 2026-10-16). Both local commits; untagged; unpushed.
 
-### Next
-- 0.7.14: the model is an argument of every spawn (R23 → BEHAVIOR 7.7, the `team` skill, the board's model table).
+### Roadmap after this
+- Empty. Everything left is Leo's: the `self-host-1` decision, publish or discard 0.7.11 to 0.7.14, the hook in this repo's settings, the Codex paragraph. In `notes/pendientes-leo.md`. R24.6 (disk rules) arrived as a notice, not a work order: its OS-side counterpart (the merger removes a worktree when its PR merges; the doctor warns past a handful of live worktrees) is noted here and not started.
 
 ## 2026-10-16 · Project OS Team lead (Claude)
 

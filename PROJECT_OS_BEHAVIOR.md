@@ -1,6 +1,6 @@
 # PROJECT_OS_BEHAVIOR.md
 
-**Status:** Working draft · 0.7.13
+**Status:** Working draft · 0.7.14
 **Purpose:** How an AI agent should act on a project under this OS. Session protocol, intent capture, autonomous cadence, drift handling, bootstrapping, and team orchestration. This file is the runtime contract that complements the artifact contract in `PROJECT_OS.md` and the rendering spec in `PROJECT_OS_VIEWS.md`.
 
 **Audience:** AI coding agents (Claude Code, Cursor, Codex, etc.).
@@ -440,6 +440,8 @@ Because the teams share one codebase, **collisions surface at the seams**: two t
 **The roster depends on the kind of project.** A game does not have the same teams as a mobile app, and neither looks like a website or an internal tool. At bootstrap (Part 5, step 16b) the AI **proposes a roster from what it detects** — the containers in `docs/architecture.md`, the surfaces in `docs/screens.md`, the flows — one topic per worker, and the lead adjusts it. Typical shapes: a game → engine/physics, gameplay, content, UI, build; a mobile app → client, backend/sync, design system, growth, release; a site → content, frontend, infra. The roster lives on the board (3.19, Team charters) and in `lanes` of `.project-os/config.json`.
 
 A workstream is spun up as its **own session** on its **own branch**, briefed with a **self-contained work order**: the topic, the files and areas it owns (territory), the constraints (own branch only; verify and rebase before the PR), and how to hand off. A spawned session has no memory of the conversation that created it — the brief must stand alone. Teams own their own tickets and keep them as a living backlog; the code still returns through the PR.
+
+**The model is part of the work order, never a default.** One quota is shared by every session on a machine, so the model is chosen per layer and per task, never by habit. The lead and its workers do not run the same model: the lead plans, decides, merges and **breaks every task down to its most basic executable unit** before handing it to anyone; a worker executes one unit, so a lighter model is the right choice for most of them, and the heavier the judgement a task needs (code that ships, anything touching auth, data, money or AI calls), the stronger the model. Which model serves which layer is the project's **model table**, kept on the board next to the team charters (`PROJECT_OS.md` 3.19) and copied into every skill that launches a worker, lane, subagent or routine; the spec names no vendor and no model. What the spec fixes is the mechanism: **every spawn carries an explicit model argument**, chosen by the lead from that table for that task, and the work order names it. A spawn without one is a defect. An exception above the table (a stronger model for one task) is a journal line with its reason, and a lead's model never runs below a lead.
 
 ---
 
