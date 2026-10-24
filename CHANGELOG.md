@@ -1,7 +1,7 @@
 # Project-OS — Changelog & migration guide
 
 **Canonical repo:** https://github.com/leobarros20/Project-OS
-**Current version:** 0.7.12
+**Current version:** 0.7.13
 
 This file does two jobs:
 
@@ -19,6 +19,27 @@ This file does two jobs:
 5. Record the update in the project's `JOURNAL.md`.
 
 **Dry run first:** before applying, list what each step *would* create or change and show the user. Apply only what's missing.
+
+---
+
+## 0.7.13 — 2026-10-24
+
+### What changed
+
+**The owner's pending list: what only the owner can do or decide has a file, not a chat reply.** Every session learns things that only the project's owner can do or decide — a console step, a key, a purchase, a policy call, a launch decision — and until now the protocol had no place for them, so they ended in chat replies that scroll away, or in journal sections nobody reads back. Routed from an adopter, whose owner put it plainly: the point of the list is not having to remember; writing it down is each session's job.
+
+- **`PROJECT_OS.md` 3.22, *Shape*:** the workbench has one standing file at its root, the owner's pending list: `pending.md` by default, **`pendingPath`** in `.project-os/config.json` (schema documented) for a name in the project's language. One `## Title` per item, then `tags`, `what`, `where`, `why`, `recommend`, `team`; three kinds said in `tags` (`owner`, `team`, `goal`) and a priority P0 to P3; the lead removes an item or marks it `done: <date>`. Being in the workbench, nothing polices it (clause 2): it is kept by habit and read by the owner's own tools.
+- **`PROJECT_OS_BEHAVIOR.md` Part 1:** when something only the user can do or decide comes up, write it there in the same turn and say so in one line; a chat reply is not the record. Not for things the session can resolve itself, not for work orders aimed at the lead.
+- **`init`** creates the list from `activation/templates/owner-pending.md` (project name and date filled in) when it is missing, names it in the workbench index, and never touches an existing one. Tested: configured name, placeholders filled, a second run leaves a hand-written list alone, default `notes/pending.md` with no config.
+
+**Not taken:** a freshness rule for the list (an item past its date going red). The list is the owner's to work through at the owner's pace; a red would push the lead to extend or delete items to stay green, which is the DEBT anti-pattern the protocol already forbids.
+
+### Migration (agent instructions — idempotent)
+
+1. Overwrite the three spec files with the 0.7.13 versions.
+2. If the project already keeps such a list under another name, set `pendingPath` in `.project-os/config.json` to it first, so the existing file is the one found.
+3. Run `project-os init` from the 0.7.13 checkout or plugin: it creates the list when missing and names it in the workbench index; an existing one is not touched.
+4. `JOURNAL.md` entry for the upgrade.
 
 ---
 

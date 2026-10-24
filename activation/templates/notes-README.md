@@ -24,6 +24,10 @@ quietly promoting one into the map is the failure this line exists to stop.
 A note that fits none stays here at the root. Media sits next to its note,
 never loose.
 
+`pending.md` is the one standing file at the root: the owner's pending list,
+what only the owner can do or decide, written the same turn a session learns
+it (3.22). Items leave when the owner has done or decided them.
+
 ## Start here
 
 <!-- the handful of notes worth opening first; kept by habit when a cycle closes -->

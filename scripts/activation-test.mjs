@@ -652,6 +652,28 @@ t('the seven-day ledger red names the merger\'s command, not just "the watchdog 
   } finally { rmSync(d, { recursive: true, force: true }); }
 });
 
+// 0.7.13: the owner's pending list (3.22, Shape) exists from day one, under the
+// project's own name, and a second run leaves it alone.
+t('init creates the owner\'s pending list at pendingPath, names it in the index, and never touches an existing one', () => {
+  const d = scratchRepo(); const e = scratchRepo();
+  try {
+    mkdirSync(join(d, '.project-os'), { recursive: true });
+    writeFileSync(join(d, '.project-os/config.json'), JSON.stringify({ tier: 'solo', verify: 'exit 0', notesPath: 'notas/', pendingPath: 'notas/pendientes-leo.md' }));
+    initIn(d, ['--allow-refusals']);
+    const p = join(d, 'notas/pendientes-leo.md');
+    if (!existsSync(p)) return 'no pending list at the configured pendingPath';
+    const txt = readFileSync(p, 'utf8');
+    if (/<project>|YYYY-MM-DD/.test(txt)) return 'placeholders left in the created list';
+    if (!/^- tags: /m.test(txt)) return 'the created list has no item format to copy';
+    if (!/`pendientes-leo\.md`/.test(readFileSync(join(d, 'notas/README.md'), 'utf8'))) return 'the index does not name the configured list';
+    writeFileSync(p, '# mine\n');
+    initIn(d, ['--allow-refusals']);
+    if (readFileSync(p, 'utf8') !== '# mine\n') return 'a second run overwrote an existing list';
+    initIn(e, ['--allow-refusals']);
+    return existsSync(join(e, 'notes/pending.md')) || 'no default pending.md in the default workbench';
+  } finally { rmSync(d, { recursive: true, force: true }); rmSync(e, { recursive: true, force: true }); }
+});
+
 // 7. Red freshness
 // 7. Red freshness
 // 7. Red freshness -> DOCS_STALE, and the owed list is in the payload.

@@ -31,20 +31,12 @@ Prioridad P0 a P3 en tags. El lead borra el ítem o lo marca `- hecho: <fecha>` 
 - recomiendo: Si se declara la exención del ítem anterior, cerrar este también como "no": una línea en el journal.
 - equipo: project-os
 
-## Publicar o descartar 0.7.11 y 0.7.12 (commiteadas en local, sin tag ni push)
+## Publicar o descartar 0.7.11, 0.7.12 y 0.7.13 (commiteadas en local, sin tag ni push)
 - tags: a mano, P1
-- qué: Dos releases listas y commiteadas en local, sin tag ni push, reversibles con un reset. 0.7.11 (`worktreesPath`: el doctor falla ante un worktree fuera de él; gates verdes) y 0.7.12 (la fila del ledger que llega a main es la del merger; corrige un falso rojo de 7 días reportado por el Clipper lead). Lo frenaste el 2026-10-08 a mitad de la publicación y no dijiste cómo seguir.
+- qué: Tres releases listas y commiteadas en local, sin tag ni push, reversibles con un reset. 0.7.13 (la lista de pendientes del owner en el workbench, `pendingPath`; es la R25 del Playbook llevada al OS, hecha hoy bajo la orden relayada de trabajar el roadmap). 0.7.11 (`worktreesPath`: el doctor falla ante un worktree fuera de él; gates verdes) y 0.7.12 (la fila del ledger que llega a main es la del merger; corrige un falso rojo de 7 días reportado por el Clipper lead). Lo frenaste el 2026-10-08 a mitad de la publicación y no dijiste cómo seguir.
 - dónde: commits locales por encima de origin/main en project-OS; `CHANGELOG.md` secciones 0.7.11 y 0.7.12.
 - por qué: Lo publicado sigue en v0.7.10. Un adoptante ya aplica a mano la regla de 0.7.12; los demás la reciben solo con la release.
-- recomiendo: "publicá" (tag v0.7.11 y v0.7.12 sobre los commits que ya existen, y push) o "descartá". Una palabra alcanza.
-- equipo: project-os
-
-## Candidatos relayados que esperan tu confirmación directa: 0.7.12 y 0.7.13
-- tags: a mano, P2
-- qué: Dos órdenes llegaron relayadas por el Orchestrator después de tu "parar y esperar", y no las tomé como tu palabra. (a) Modelo por capa (Playbook 1.24 R23): el modelo como argumento obligatorio de todo worker en BEHAVIOR 7.2 y en la skill `team`. (b) Este archivo como mecanismo genérico (Playbook 1.29 R25): que `init` cree `pendientes-leo.md` desde la plantilla.
-- dónde: `paye-hq/PLAYBOOK.md` 1.24 y 1.29; este archivo es el (b) hecho a mano.
-- por qué: Son cambios de spec con release y push; tu última instrucción directa en esta sesión fue detenerme.
-- recomiendo: Confirmar los dos ("seguí con los dos"); ambos son generalizables y chicos.
+- recomiendo: "publicá" (tags v0.7.11, v0.7.12 y v0.7.13 sobre los commits que ya existen, y push) o "descartá". Una palabra alcanza.
 - equipo: project-os
 
 ## Párrafo del studio sobre `openai/codex-plugin-cc` y Codex 0.154

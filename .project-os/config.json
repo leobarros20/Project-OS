@@ -10,6 +10,7 @@
   "lanes": [],
   "docsPath": "docs/",
   "notesPath": "notes/",
+  "pendingPath": "notes/pendientes-leo.md",
   "autoInject": false,
   "_notes": {
     "tier": "solo — one thread works this repo. The teams module (BEHAVIOR Part 7) stays inactive; lanes is empty by consequence.",

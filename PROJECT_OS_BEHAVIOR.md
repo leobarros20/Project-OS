@@ -1,6 +1,6 @@
 # PROJECT_OS_BEHAVIOR.md
 
-**Status:** Working draft · 0.7.12
+**Status:** Working draft · 0.7.13
 **Purpose:** How an AI agent should act on a project under this OS. Session protocol, intent capture, autonomous cadence, drift handling, bootstrapping, and team orchestration. This file is the runtime contract that complements the artifact contract in `PROJECT_OS.md` and the rendering spec in `PROJECT_OS_VIEWS.md`.
 
 **Audience:** AI coding agents (Claude Code, Cursor, Codex, etc.).
@@ -145,6 +145,7 @@ The AI updates artifacts continuously, in the background. It does NOT pause to a
 - **When the viewer queues a proposed constants change:** it writes a journal-formatted block to the next JOURNAL.md entry. The AI reads it, applies the value to the Source file, and confirms in the same journal entry. This is how a non-programmer's slider move becomes a real code change.
 - **When material arrives that has no home yet** — an exploration, a reference, a link, a draft, notes from a conversation — put it in the workbench (`PROJECT_OS.md` 3.22), dated, and leave it alone. Do not file it into `docs/` to make it look maintained: `docs/` is obliged to be true, and material nobody will maintain does not belong there. It goes into the kind folder that fits (3.22, *Shape*), or the workbench root when none does; an import lands flat first and is filed later, by a person.
 - **Reading the workbench:** read it for context freely. **Never cite it as fact, and never update `docs/`, a manifest or a decision record from it without confirming with the user first.** A draft is not a decision, and the failure this rule exists to stop is an agent reading one and quietly promoting it into the map. When a note looks like it should change the map, say so and ask — that is a Mode 2 question, not a silent update.
+- **When something only the user can do or decide comes up** — a console step, a key, a purchase, a policy choice, a launch call — write it into the owner's pending list (`pendingPath`, `PROJECT_OS.md` 3.22) **in the same turn**, with what, where, why and your recommendation, and say in one line that you did. A chat reply is not the record. Not for things you can resolve yourself, and not for work orders aimed at the lead.
 - **After a meaningful decision is made:** draft a decision doc with status `Proposed`. Pull the alternatives section from the active conversation.
 - **When the user implies a value or constraint:** ask one short Mode 2 clarification (see Part 2), then tag the captured value onto the affected outcome or context.
 - **Every couple of hours of active work:** append a checkpoint entry to `JOURNAL.md`.

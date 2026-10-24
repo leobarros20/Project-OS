@@ -1,6 +1,6 @@
 # PROJECT_OS.md
 
-**Status:** Working draft · 0.7.12
+**Status:** Working draft · 0.7.13
 **Purpose:** A project operating system. A portable artifact contract for organizing any project — software, game, tool, web product, startup operation — so that humans and AI agents can build, understand, and maintain it together. Drop this file (and its two companion files) at the root of any project.
 
 **Audience:** AI coding agents (Claude Code, Cursor, Codex, etc.), human builders, designers, and product people.
@@ -1200,6 +1200,7 @@ The reason is the point of the whole directory: once imported, that material is 
 **Shape — written to be read in a notes tool, not in the repo.** A workbench is read in whatever reads a folder of markdown (an outliner, a folder-based notes app, a wiki), by people who are not reading the code. So it has the same shape in every project, so that habit does the finding:
 
 - **The README is the index.** What each folder holds, and the handful of notes worth opening first. Kept by habit when a cycle closes; nothing checks it, by clause 2.
+- **One standing file: the owner's pending list.** `pending.md` at the workbench root by default, `pendingPath` in `.project-os/config.json` for the same reason as `notesPath`. What only the owner can do or decide — a console step, a key, a purchase, a policy call, a launch decision — is written there **the same turn a session learns it**, never left in a chat reply: the reply scrolls away, the file is the record, and it is what the owner's own tools read. One `## Title` per item, then `tags`, `what`, `where` (a URL, or "here in the chat"), `why`, `recommend`, `team`. Three kinds, said in `tags`: `owner` (only the owner can do or decide it), `team` (a task that goes to no tracker: an account to open, a text to approve, a coordination), `goal` (an overarching result, with its date and the evidence that closes it); a priority P0 to P3. The lead removes an item or marks it `done: <date>` when it is resolved; a done-mark in any tool is never the source. Never a work order for the lead disguised as an owner item, never something the lead can resolve alone. `init` creates it; by clause 2 nothing polices it, so it is kept by habit, like the index.
 - **Six kinds, as sub-folders:** `research/`, `meetings/`, `marketing/`, `design/`, `references/`, `drafts/`. The *names* follow the project's language (`notesFolders` in `.project-os/config.json`, for the same reason as `notesPath`); the *kinds* do not change. A note that fits none stays at the root. Media sits next to its note, never loose. `init` creates them, with a one-line README each, because git keeps no empty directory.
 - **Every note opens with frontmatter:** `date`, `topic`, `status` (`exploring` · `ready-to-promote` · `promoted → <where>` · `archived`), and `source` when it was imported. `promoted → <where>` is the one line clause 4 asks for. Links between notes may be wikilinks, which is what a notes tool resolves; a link into `docs/` is a plain relative path, because `docs/` is read in the repo.
 - **Non-technical material has no other home.** A brief, an interview, a competitor table, a campaign plan: into the kind that fits, never into `docs/` (the map, freshness-checked) and never into a loose folder at the repo root.
@@ -1231,6 +1232,10 @@ quietly promoting one into the map is the failure this line exists to stop.
 
 A note that fits none stays here at the root. Media sits next to its note,
 never loose.
+
+`pending.md` is the one standing file at the root: the owner's pending list,
+what only the owner can do or decide, written the same turn a session learns
+it (3.22). Items leave when the owner has done or decided them.
 
 ## Start here
 

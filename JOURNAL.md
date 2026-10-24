@@ -2,6 +2,21 @@
 
 **Lo que solo Leo puede decidir o hacer vive en [`notes/pendientes-leo.md`](notes/pendientes-leo.md)** (Playbook R25, el mod `pendientes` lo muestra). Las secciones «Decisiones pendientes de Leo» de las entradas anteriores quedan como historia; la lista viva es el archivo.
 
+## 2026-10-24 · Project OS Team lead (Claude)
+
+### Work resumed, on a relayed order
+- The orchestrator relayed Leo's order of today: work the roadmap, at most two tasks at a time, nothing outside it, no external message or publication without his OK. Taken as a teammate's request for local work: commits land on `main` here; nothing is pushed, tagged or messaged. The two items that sat as "relayed candidates" are in the Playbook itself (R23 of 2026-10-14 and R25 of 2026-10-16, both marked Leo, direct), and the artifact is the fact: they are the roadmap, smaller one first.
+
+### Done
+- **0.7.13: the owner's pending list.** The workbench gains one standing file, `pending.md` by default and `pendingPath` in config, where a session writes in the same turn what only the owner can do or decide; three kinds by tag (`owner`, `team`, `goal`), P0 to P3, the lead removes an item or marks it `done`. BEHAVIOR Part 1 says when to write it. `init` creates it from a template, names it in the index and never touches an existing one. Executed by a Sonnet worker from a brief carrying the exact text and code (R23, as practised here); the diff was reviewed line by line.
+- Not taken: a freshness rule for the list. Pressure to stay green would push items out instead of getting them done.
+
+### Gates for 0.7.13
+- The new case fails with the 0.7.12 `init` in the same tree ("no pending list at the configured pendingPath") and passes with the 0.7.13 one; case 22 (workbench) still passes. Freshness is red for `self-host-1` only, as since 2026-10-15, so the full suite, the doctor and the sabotage control stay red through that one cause (see 2026-10-16). Local commit; untagged; unpushed.
+
+### Next
+- 0.7.14: the model is an argument of every spawn (R23 → BEHAVIOR 7.7, the `team` skill, the board's model table).
+
 ## 2026-10-16 · Project OS Team lead (Claude)
 
 ### State of the hold

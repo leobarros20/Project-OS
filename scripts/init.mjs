@@ -22,7 +22,7 @@
 
 import { execSync, spawnSync } from 'node:child_process';
 import { existsSync, readFileSync, writeFileSync, mkdirSync, copyFileSync, appendFileSync, chmodSync, readdirSync } from 'node:fs';
-import { dirname, join, resolve } from 'node:path';
+import { basename, dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const argv = process.argv.slice(2);
@@ -200,6 +200,10 @@ else {
   const names = Object.fromEntries(Object.keys(KINDS).map((k) => [k, String((cfg.notesFolders || {})[k] || k).replace(/\/+$/, '')]));
   let index = readFileSync(join(SRC, 'activation/templates/notes-README.md'), 'utf8');
   for (const k of Object.keys(KINDS)) index = index.split('`' + k + '/`').join('`' + names[k] + '/`');
+  // One standing file at the root: the owner's pending list (3.22, Shape).
+  const pendingRel = String(cfg.pendingPath || notes + 'pending.md').replace(/\\/g, '/');
+  const pendingName = pendingRel.startsWith(notes) ? pendingRel.slice(notes.length) : pendingRel;
+  index = index.split('`pending.md`').join('`' + pendingName + '`');
   const readme = join(root, notes, 'README.md');
   if (existsSync(readme)) say(`  = ${notes}README.md exists, not touched`);
   else { did(`create ${notes} with its index README (the workbench — nothing under it is a source of truth)`); wr(notes + 'README.md', index); }
@@ -209,6 +213,12 @@ else {
     did(`create ${missing.length} kind folder(s) in ${notes}: ${missing.map((k) => names[k] + '/').join(', ')}`);
     // one-line README per folder: git keeps no empty directory, so a bare folder would vanish on clone
     for (const k of missing) wr(`${notes}${names[k]}/README.md`, `# ${names[k]}\n\n${KINDS[k][0].toUpperCase() + KINDS[k].slice(1)}. Nothing here is a source of truth; see ../README.md.\n`);
+  }
+  if (existsSync(join(root, pendingRel))) say(`  = ${pendingRel} exists, not touched`);
+  else {
+    did(`create ${pendingRel} (the owner's pending list — what only the owner can do or decide, written the same turn)`);
+    const tpl = readFileSync(join(SRC, 'activation/templates/owner-pending.md'), 'utf8');
+    wr(pendingRel, tpl.split('<project>').join(basename(root)).replace('YYYY-MM-DD', new Date().toISOString().slice(0, 10)));
   }
 }
 

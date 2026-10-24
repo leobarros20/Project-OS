@@ -70,6 +70,10 @@
       },
       "additionalProperties": false
     },
+    "pendingPath": {
+      "type": "string",
+      "description": "The owner's pending list (PROJECT_OS.md 3.22, Shape): the one file where a session writes, the same turn, what only the owner can do or decide. Default <notesPath>pending.md; set any name in the project's language, e.g. notas/pendientes-leo.md. Keep it inside the workbench so freshness excludes it as a class. init creates it when missing and never touches an existing one."
+    },
     "worktreesPath": {
       "type": "string",
       "description": "Where this project's git worktrees live (BEHAVIOR 7.2). '{repo}' is replaced by the main checkout's folder name, '~' by the home directory; a relative path resolves against the main checkout. Unset = no convention declared. When set, the doctor's config check FAILS for any worktree outside it; when unset, it WARNS for a worktree sitting directly at a filesystem root."
