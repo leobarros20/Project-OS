@@ -2,6 +2,15 @@
 
 **Lo que solo Leo puede decidir o hacer vive en [`notes/pendientes-leo.md`](notes/pendientes-leo.md)** (Playbook R25, el mod `pendientes` lo muestra). Las secciones «Decisiones pendientes de Leo» de las entradas anteriores quedan como historia; la lista viva es el archivo.
 
+## 2026-10-25 · Project OS Team lead (Claude)
+
+### Evaluated, not built: an "Observability" section in the architecture template
+- Notice from the orchestrator (no work order): the adopter's playbook gained an operational-observability rule (seven layers on one stack: structured logs with a request id, metrics and traces, the id end to end in a response header, three starting alerts, an SLI on the main endpoint, bounded tag values only; done = an "Observability" section in `docs/architecture.md`, a staging request followable by its id, the alerts fired once on purpose). Verified at the source (Playbook 1.36, approved by Leo 2026-10-25). Asked: should the OS template of `docs/architecture.md` (3.15) carry that section by default. Evaluation only, as asked.
+- **Yes, as a vendor-neutral section after "Build, deploy, hosting".** Slots, not vendors: the log sink and the line shape (level, timestamp, service, request id; no personal data), where metrics and traces live and the sample rate, how the correlation id is minted, propagated and returned, the alerts (few, each with a written reason), the SLI and where the budget is read, and the cardinality rule (tags carry bounded values only; identifiers live in log lines and trace attributes). One mandatory line for products with no server or function: "Not applicable: client-only / no runtime", so the section is never missing by omission. The shape is generalizable to any system with a runtime; the stack (Sentry, the host's logs), the thresholds and the sample rates are the adopter's parameters, which is exactly the boundary rule.
+- **Not into `docs/telemetry.md`:** that file is product analytics (how outcomes are measured); the playbook itself separates the two, and the OS should keep the seam. **The "done" evidence belongs in `docs/security/controls.md`** (3.23, family "logging and monitoring"): a traceable staging request and the alerts fired once are controls with evidence pointers, classified by the manifest, so a dead alert can go red; the architecture section describes, the controls catalog proves.
+- **Cost if ordered:** one release (0.7.15 candidate): the 3.15 template section, one line in the bootstrap step that writes architecture.md, a CHANGELOG migration ("add the section if missing; write the not-applicable line when the product has no runtime"), and a row in the controls template. No code, no test beyond the template self-consistency. Waits for Leo's word; added to nothing but this entry, per the notice.
+- Housekeeping: the notice said `docs/JOURNAL.md`; in this repo the journal lives at the root, as the spec puts it.
+
 ## 2026-10-24 · Project OS Team lead (Claude)
 
 ### Work resumed, on a relayed order
