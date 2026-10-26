@@ -2,6 +2,15 @@
 
 **Lo que solo Leo puede decidir o hacer vive en [`notes/pendientes-leo.md`](notes/pendientes-leo.md)** (Playbook R25, el mod `pendientes` lo muestra). Las secciones «Decisiones pendientes de Leo» de las entradas anteriores quedan como historia; la lista viva es el archivo.
 
+## 2026-10-26 · Project OS Team lead (Claude)
+
+### Inbox created; evaluated, not built: an inbox as a standing file of the workbench
+- Notice from the orchestrator, verified at its source (Playbook 1.37, R28, approved by Leo 2026-10-26): session messaging loses messages without retry, so a message is never assumed delivered; past three tries it is written into the target repo's inbox, and every session reads its own inbox at start and each round. Done here: `notes/inbox.md` (this repo's workbench is `notes/`), with the 2026-10-24 QA summary that expired undelivered, tagged "para Orchestrator", which the orchestrator now reads by round. From now on this lead reads it at session start.
+- **Asked: should the OS workbench template carry an inbox. Yes, as the second standing file at the workbench root, next to the owner's pending list (0.7.13).** It fits the workbench's first clause by nature: a message is a claim, never a source of truth, so the file belongs where nothing is cited as fact and freshness never polices it. Shape: `inbox.md` by default, `inboxPath` in config like `pendingPath`; one entry per message (date, sender, text, what is expected back, state); the lead marks it done when acted on; outbound entries tagged for their reader. Generalizable: anyone running more than one agent session, across repos or with a coordinating session, meets lossy or unread messaging; the file is the fallback that survives a dead session, and the repo is the record.
+- **The part worth more than the file: reading by construction, not by habit.** R28 relies on every session remembering to read its inbox. The OS already has the moment it can guarantee: activation. The payload could carry "INBOX: N open entries" with the first line of each, the same way it carries the owed list, so a session cannot start without seeing it. That is the mechanism to route; the habit stays the adopter's rule.
+- **Not taken, if ordered:** delivery mechanics (retries, waits, `list_events`): those are one tool's API and an adopter's protocol, not a spec rule. And no freshness rule on open entries, for the same reason as the pending list.
+- **Cost if ordered:** one release (0.7.16 candidate after the observability one): 3.22 *Shape* line, template, `init` creates it, activation payload line with a cap, one test (an open entry appears in the payload; a done one does not). Waits for Leo's word, per the notice.
+
 ## 2026-10-25 · Project OS Team lead (Claude)
 
 ### Evaluated, not built: an "Observability" section in the architecture template
